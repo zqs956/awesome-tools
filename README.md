@@ -36,3 +36,34 @@
 ## 组合建议
 
 研究层用 TradingAgents-CN 和 daily_stock_analysis，tradememory-protocol 记录决策，vnpy 做回测与模拟交易；数据用 akshare、polars、duckdb；本地模型用 ollama，环境用 uv。实盘下单前务必人工确认。
+
+## 详细说明与组合工作流
+
+### 量化与金融
+- vnpy：连接真实交易通道（期货 CTP、证券 XTP、海外 IB），含策略引擎与回测。流水线最后一步：回测、模拟，确认后接真实账户。
+- TradingAgents-CN：多个 AI 分析师辩论产出 A 股研究报告。回答「这只股票值不值得关注、为什么」。
+- daily_stock_analysis：每日自动抓行情与新闻，生成决策看板并推送。日常盯盘。
+- tradememory-protocol：记录每次决策理由与结果成审计链。复盘判断对错。
+- qlib：微软 AI 量化投研平台，因子挖掘与机器学习选股。找有效信号喂给策略。
+- akshare：免费财经数据接口。数据源，省买数据的钱。
+
+### AI Agent 框架
+- langgraph：可控的 Agent 工作流图，可暂停恢复、人工介入。自研流水线骨架。
+- crewAI：角色扮演多 Agent，上手快。快速验证想法。
+- autogen：微软多 Agent 对话框架。实验性多智能体研究。
+
+### 大模型应用
+- ollama：本地运行开源大模型，免费、数据不出门。给研究工具当本地大脑。
+- open-webui：本地模型聊天界面，可挂知识库。浏览器打开即用。
+- dify：可视化搭建 AI 工作流与知识库问答。快速做小工具。
+
+### 开发效率
+- uv：极快 Python 包管理器，每个项目独立环境互不冲突。
+- ruff：代码检查与格式化，减少低级 bug。
+
+### 数据处理
+- polars：高性能数据表处理，处理多年行情。
+- duckdb：单文件分析数据库，存历史行情与回测结果。
+
+### 组合流水线
+akshare 抓数据存入 duckdb，polars 清洗计算；TradingAgents-CN 与 daily_stock_analysis 用本地或云端模型研究出观点；tradememory 记录决策；qlib 挖因子优化信号；vnpy 回测与模拟执行；langgraph 串联自动运行，Muse 操控汇报，关键节点人工拍板，涉及真实资金必须人工确认。
